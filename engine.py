@@ -26,6 +26,7 @@ def transition(r, action):
     if action != "Approve estimate":
         raise ValueError("Unknown action")
     r["status"] = "Approved"
+    r["title"] = "Approved estimate"
     r["summary"] = "Estimate approved in the demo. Download the PDF for review; no email was sent."
     r["actions"] = []
     return r
