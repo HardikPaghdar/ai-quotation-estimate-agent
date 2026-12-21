@@ -1,0 +1,69 @@
+{
+  "brand": "Estimate Studio",
+  "icon": "＄",
+  "industry": "SERVICE BUSINESS",
+  "title": "AI Quotation & Estimate Agent",
+  "accent": "#087f70",
+  "tint": "#e6f6f1",
+  "description": "Convert service requests into transparent, itemized estimates with controlled pricing and human approval.",
+  "form_title": "Customer & job scope",
+  "form_subtitle": "Select a service and supply labor and material costs.",
+  "steps": [
+    [
+      "Analyze request",
+      "Classify service scope"
+    ],
+    [
+      "Calculate estimate",
+      "Apply a fixed rate card"
+    ],
+    [
+      "Approve & export",
+      "Download an itemized PDF"
+    ]
+  ],
+  "fields": [
+    {
+      "name": "customer",
+      "label": "Customer alias",
+      "type": "text"
+    },
+    {
+      "name": "scope",
+      "label": "Requested work",
+      "type": "textarea"
+    },
+    {
+      "name": "service",
+      "label": "Service category",
+      "type": "text",
+      "options": [
+        "Installation",
+        "Repair",
+        "Maintenance"
+      ]
+    },
+    {
+      "name": "hours",
+      "label": "Estimated labor hours",
+      "type": "number",
+      "min": 1,
+      "max": 100
+    },
+    {
+      "name": "materials",
+      "label": "Materials (USD)",
+      "type": "number",
+      "min": 0,
+      "max": 100000
+    }
+  ],
+  "sample": {
+    "customer": "Cedar Property Services",
+    "scope": "Install new equipment and fit replacement unit at the commercial site.",
+    "service": "Installation",
+    "hours": 6,
+    "materials": 340
+  },
+  "pdf": true
+}
