@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "AI Quotation & Estimate Agent",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "runId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Run sample",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('runId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": \"Cedar Property Services\",\n  \"scope\": \"Install new equipment and fit replacement unit at the commercial site.\",\n  \"service\": \"Installation\",\n  \"hours\": 6,\n  \"materials\": 340\n}"
+        },
+        "url": "{{baseUrl}}/api/runs"
+      }
+    },
+    {
+      "name": "Confirm next action",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\": \"Approve estimate\"}"
+        },
+        "url": "{{baseUrl}}/api/runs/{{runId}}/action"
+      }
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs"
+      }
+    },
+    {
+      "name": "Download output",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs/{{runId}}/download"
+      }
+    }
+  ]
+}
